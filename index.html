@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aviad Shakargy - Full-Stack Engineer, Systems and AI Infrastructure</title>
+<meta name="description" content="Aviad Shakargy: full-stack engineer with 6+ years shipping production platforms. Founder of API Graveyard and DevTime - developer-intelligence products that watch, measure, and explain complex systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05070d;
+  --bg-soft: #0a0e1a;
+  --panel: rgba(255,255,255,0.03);
+  --panel-border: rgba(255,255,255,0.08);
+  --text: #e8ecf4;
+  --muted: #8a94ab;
+  --accent: #5eead4;
+  --accent2: #818cf8;
+  --accent3: #f472b6;
+  --ok: #4ade80;
+  --warn: #facc15;
+  --bad: #fb7185;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+::selection { background: rgba(94,234,212,0.3); }
+
+/* ---------- background canvas ---------- */
+#stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.mesh {
+  position: fixed; inset: -20%; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 35% at 20% 15%, rgba(129,140,248,0.14), transparent 60%),
+    radial-gradient(ellipse 35% 30% at 80% 25%, rgba(94,234,212,0.10), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 55% 90%, rgba(244,114,182,0.08), transparent 60%);
+  animation: meshDrift 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes meshDrift {
+  0%   { transform: translate(0,0) scale(1); }
+  100% { transform: translate(3%, -2%) scale(1.06); }
+}
+
+/* ---------- nav ---------- */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(7,9,16,0.92);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transform: translateZ(0);
+}
+.logo { font-family: var(--mono); font-weight: 700; font-size: 15px; letter-spacing: 0.5px; }
+.logo .dollar { color: var(--accent); }
+.logo .cursor-blink { display:inline-block; width: 8px; height: 15px; background: var(--accent); margin-left: 4px; vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+nav .links { display: flex; gap: 28px; }
+nav .links a {
+  color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500;
+  letter-spacing: 0.3px; transition: color .2s;
+}
+nav .links a:hover { color: var(--text); }
+nav .links a.cta {
+  color: #05070d; background: var(--accent); padding: 7px 16px; border-radius: 8px;
+  font-weight: 700; transition: transform .2s, box-shadow .2s;
+}
+nav .links a.cta:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(94,234,212,0.35); }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 140px 48px 80px;
+  max-width: 1200px; margin: 0 auto;
+}
+.hero .kicker {
+  font-family: var(--mono); font-size: 13px; color: var(--accent);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 22px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero .kicker::before { content: ''; width: 36px; height: 1px; background: var(--accent); display: inline-block; }
+h1 {
+  font-size: clamp(44px, 8vw, 100px);
+  font-weight: 900; line-height: 1.02; letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+h1 .grad, .grad {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent2) 45%, var(--accent3) 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero .sub {
+  font-size: clamp(17px, 2vw, 22px); color: var(--muted); max-width: 700px;
+  margin-top: 24px; font-weight: 400;
+}
+.hero .sub strong { color: var(--text); font-weight: 600; }
+.typeline {
+  font-family: var(--mono); font-size: clamp(14px, 1.6vw, 17px);
+  color: var(--accent); margin-top: 34px; min-height: 26px;
+}
+.typeline::after { content: '_'; animation: blink 1s steps(1) infinite; }
+.hero .actions { display: flex; gap: 16px; margin-top: 44px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px; border-radius: 12px; text-decoration: none;
+  font-weight: 700; font-size: 15px; transition: transform .2s, box-shadow .25s, background .2s;
+}
+.btn-primary { background: linear-gradient(100deg, var(--accent), var(--accent2)); color: #05070d; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(94,234,212,0.35); }
+.btn-ghost { border: 1px solid var(--panel-border); color: var(--text); background: var(--panel); }
+.btn-ghost:hover { background: rgba(255,255,255,0.07); transform: translateY(-2px); }
+.scroll-hint {
+  position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%);
+  color: var(--muted); font-size: 22px; animation: bob 2s ease-in-out infinite;
+}
+@keyframes bob { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,10px); } }
+
+/* ---------- sections ---------- */
+section { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 110px 48px; }
+.eyebrow {
+  font-family: var(--mono); font-size: 12.5px; color: var(--accent2);
+  letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 14px;
+}
+h2 { font-size: clamp(32px, 4.5vw, 52px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 18px; }
+.lede { color: var(--muted); font-size: 18px; max-width: 680px; margin-bottom: 48px; }
+.lede strong { color: var(--text); }
+
+/* reveal on scroll */
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; }
+.stat {
+  background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px;
+  padding: 30px 26px; position: relative; overflow: hidden;
+  transition: transform .25s, border-color .25s;
+}
+.stat:hover { transform: translateY(-5px); border-color: rgba(94,234,212,0.35); }
+.stat::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2), transparent);
+  opacity: 0; transition: opacity .3s;
+}
+.stat:hover::before { opacity: 1; }
+.stat .num {
+  font-size: 42px; font-weight: 900; letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(100deg, var(--text), var(--accent));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.stat .num .unit { font-size: 22px; }
+.stat .label { color: var(--muted); font-size: 13.5px; margin-top: 8px; font-weight: 500; }
+
+/* ---------- product split ---------- */
+.split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.split.flip { grid-template-columns: 1.1fr 1fr; }
+@media (max-width: 960px) { .split, .split.flip { grid-template-columns: 1fr; } .split.flip .visual { order: 2; } }
+.tagline-quote {
+  font-size: clamp(21px, 2.4vw, 28px); font-weight: 700; line-height: 1.35;
+  border-left: 3px solid var(--accent); padding-left: 22px; margin: 28px 0;
+}
+.tagline-quote span { color: var(--accent); }
+.feature-points { list-style: none; margin-top: 28px; display: grid; gap: 16px; }
+.feature-points li { display: flex; gap: 14px; align-items: flex-start; color: var(--muted); font-size: 15.5px; }
+.feature-points li strong { color: var(--text); }
+.feature-points .dot {
+  flex: none; width: 22px; height: 22px; border-radius: 7px; margin-top: 2px;
+  background: linear-gradient(135deg, rgba(94,234,212,0.25), rgba(129,140,248,0.25));
+  border: 1px solid rgba(94,234,212,0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); font-size: 12px; font-weight: 800;
+}
+
+/* terminal + monitor windows */
+.term, .monitor {
+  background: #0a0d16; border: 1px solid rgba(255,255,255,0.09); border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(94,234,212,0.06), 0 0 90px rgba(129,140,248,0.10);
+  overflow: hidden;
+  transform: perspective(1200px) rotateY(-3deg) rotateX(1.5deg);
+  transition: transform .5s ease;
+}
+.monitor { transform: perspective(1200px) rotateY(3deg) rotateX(1.5deg); }
+.term:hover, .monitor:hover { transform: perspective(1200px) rotateY(0deg) rotateX(0deg); }
+.win-bar {
+  display: flex; align-items: center; gap: 8px; padding: 13px 16px;
+  background: rgba(255,255,255,0.03); border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.win-bar .b { width: 12px; height: 12px; border-radius: 50%; }
+.win-bar .b1 { background: #ff5f57; } .win-bar .b2 { background: #febc2e; } .win-bar .b3 { background: #28c840; }
+.win-bar .title { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.win-bar .live {
+  margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--ok);
+  display: flex; align-items: center; gap: 7px;
+}
+.win-bar .live::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+@keyframes pulseDot { 0%,100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.5); } 50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); } }
+.term-body {
+  padding: 22px 24px; font-family: var(--mono); font-size: 13.5px; line-height: 1.75;
+  min-height: 340px; white-space: pre-wrap;
+}
+.term-body .p { color: var(--accent); }
+.term-body .c { color: var(--text); }
+.term-body .g { color: var(--ok); }
+.term-body .y { color: var(--warn); }
+.term-body .d { color: var(--muted); }
+.term-body .m { color: var(--accent3); }
+
+/* monitor feed */
+.mon-body { padding: 18px 20px; font-family: var(--mono); font-size: 12.5px; min-height: 320px; }
+.mrow {
+  display: flex; align-items: flex-start; gap: 12px; padding: 11px 12px; border-radius: 10px;
+  opacity: 0; transform: translateX(-14px);
+}
+.monitor.play .mrow { animation: rowIn .55s cubic-bezier(.2,.7,.3,1) forwards; }
+.monitor.play .mrow:nth-child(1) { animation-delay: .2s; }
+.monitor.play .mrow:nth-child(2) { animation-delay: .8s; }
+.monitor.play .mrow:nth-child(3) { animation-delay: 1.4s; }
+.monitor.play .mrow:nth-child(4) { animation-delay: 2.2s; }
+.monitor.play .mrow:nth-child(5) { animation-delay: 3.0s; }
+.monitor.play .mrow:nth-child(6) { animation-delay: 3.8s; }
+@keyframes rowIn { to { opacity: 1; transform: none; } }
+.mrow .st { flex: none; width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; }
+.mrow.ok .st { background: var(--ok); box-shadow: 0 0 10px rgba(74,222,128,0.7); }
+.mrow.warn .st { background: var(--warn); box-shadow: 0 0 10px rgba(250,204,21,0.7); animation: pulseDot 1.4s infinite; }
+.mrow.bad .st { background: var(--bad); box-shadow: 0 0 10px rgba(251,113,133,0.7); animation: pulseDot 1.4s infinite; }
+.mrow.warn { background: rgba(250,204,21,0.05); border: 1px solid rgba(250,204,21,0.15); }
+.mrow.bad { background: rgba(251,113,133,0.05); border: 1px solid rgba(251,113,133,0.15); }
+.mrow .txt { color: var(--muted); line-height: 1.55; }
+.mrow .txt b { color: var(--text); font-weight: 700; }
+.mrow .txt .tag {
+  font-size: 10.5px; padding: 1px 8px; border-radius: 999px; margin-left: 6px;
+  font-weight: 700; letter-spacing: 0.5px;
+}
+.mrow .txt .tag.risk { background: rgba(250,204,21,0.12); color: var(--warn); border: 1px solid rgba(250,204,21,0.3); }
+.mrow .txt .tag.zombie { background: rgba(251,113,133,0.12); color: var(--bad); border: 1px solid rgba(251,113,133,0.3); }
+.mrow .txt .tag.okt { background: rgba(74,222,128,0.1); color: var(--ok); border: 1px solid rgba(74,222,128,0.25); }
+
+/* ---------- timeline ---------- */
+.timeline { position: relative; margin-top: 20px; padding-left: 36px; }
+.timeline::before {
+  content: ''; position: absolute; left: 9px; top: 6px; bottom: 6px; width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent2), var(--accent3));
+  border-radius: 2px; opacity: 0.5;
+}
+.tl-item { position: relative; padding: 0 0 40px 8px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: ''; position: absolute; left: -33px; top: 7px; width: 12px; height: 12px;
+  border-radius: 50%; background: var(--bg);
+  border: 2.5px solid var(--accent); box-shadow: 0 0 14px rgba(94,234,212,0.6);
+}
+.tl-item .tl-tag {
+  font-family: var(--mono); font-size: 12.5px; color: var(--accent);
+  background: rgba(94,234,212,0.08); border: 1px solid rgba(94,234,212,0.25);
+  padding: 3px 10px; border-radius: 999px; display: inline-block; margin-bottom: 10px;
+}
+.tl-item h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.tl-item .where { color: var(--accent2); font-size: 14px; font-weight: 600; margin-bottom: 6px; font-family: var(--mono); }
+.tl-item p { color: var(--muted); font-size: 15px; max-width: 640px; }
+.tl-item p strong { color: var(--text); }
+
+/* ---------- badges ---------- */
+.badges { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.badge {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 13.5px; color: var(--text);
+  background: var(--panel); border: 1px solid var(--panel-border);
+  padding: 12px 20px; border-radius: 12px; text-decoration: none;
+  transition: transform .2s, border-color .2s, background .2s;
+}
+.badge:hover { transform: translateY(-3px); border-color: rgba(129,140,248,0.5); background: rgba(129,140,248,0.07); }
+.badge .ico { color: var(--accent2); font-size: 16px; }
+
+/* ---------- skills ---------- */
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.skill {
+  background: var(--panel); border: 1px solid var(--panel-border); border-radius: 18px;
+  padding: 28px; transition: transform .25s, border-color .25s;
+}
+.skill:hover { transform: translateY(-5px); border-color: rgba(244,114,182,0.35); }
+.skill h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.skill h3 .em { font-size: 20px; }
+.skill p { color: var(--muted); font-size: 14px; }
+.skill .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+.skill .chip {
+  font-family: var(--mono); font-size: 11.5px; color: var(--accent);
+  background: rgba(94,234,212,0.07); border: 1px solid rgba(94,234,212,0.2);
+  padding: 3px 9px; border-radius: 6px;
+}
+
+/* ---------- more builds ---------- */
+.mini-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 10px; }
+.mini {
+  background: var(--panel); border: 1px solid var(--panel-border); border-radius: 16px;
+  padding: 24px; text-decoration: none; color: var(--text); display: block;
+  transition: transform .25s, border-color .25s;
+}
+.mini:hover { transform: translateY(-4px); border-color: rgba(94,234,212,0.4); }
+.mini h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; font-family: var(--mono); }
+.mini h3 .arrow { color: var(--accent); }
+.mini p { color: var(--muted); font-size: 13.5px; }
+
+/* ---------- principles ---------- */
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.principle {
+  border-radius: 18px; padding: 32px; position: relative; overflow: hidden;
+  background: var(--panel); border: 1px solid var(--panel-border);
+  transition: transform .25s;
+}
+.principle:hover { transform: translateY(-5px); }
+.principle .big {
+  font-size: 54px; font-weight: 900; line-height: 1; opacity: 0.12;
+  position: absolute; top: 16px; right: 20px; font-family: var(--mono);
+}
+.principle h3 { font-size: 19px; font-weight: 800; margin-bottom: 10px; }
+.principle h3 span { color: var(--accent); }
+.principle p { color: var(--muted); font-size: 14.5px; }
+
+/* ---------- contact ---------- */
+.contact { text-align: center; padding-bottom: 60px; }
+.contact h2 { margin-bottom: 14px; }
+.contact .lede { margin: 0 auto 40px; }
+.contact .actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.edu-line {
+  margin-top: 46px; color: var(--muted); font-size: 13.5px; font-family: var(--mono);
+}
+.edu-line b { color: var(--text); }
+footer {
+  position: relative; z-index: 1;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 30px 48px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  color: var(--muted); font-size: 13px; font-family: var(--mono);
+}
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--accent); }
+
+@media (max-width: 900px) {
+  .term-body { font-size: 11.5px; padding: 18px 16px; }
+  .mon-body { font-size: 11.5px; }
+  .term, .monitor { transform: none; }
+}
+@media (max-width: 720px) {
+  nav { padding: 14px 22px; }
+  nav .links a:not(.cta) { display: none; }
+  .hero, section { padding-left: 22px; padding-right: 22px; }
+  section { padding-top: 70px; padding-bottom: 70px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="mesh"></div>
+
+<nav>
+  <div class="logo"><span class="dollar">$</span> aviad<span style="color:var(--muted)">.</span>shakargy<span class="cursor-blink"></span></div>
+  <div class="links">
+    <a href="#graveyard">API Graveyard</a>
+    <a href="#devtime">DevTime</a>
+    <a href="#journey">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact" class="cta">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="kicker">Full-Stack Engineer / Systems / AI Infrastructure</div>
+  <h1>Aviad Shakargy<br><span class="grad">builds systems that stay<br>fast, honest, and alive.</span></h1>
+  <p class="sub"><strong>6+ years</strong> shipping production platforms end to end - and founder of <strong>API Graveyard</strong> and <strong>DevTime</strong>: two developer-intelligence products that watch, measure, and explain complex systems before they break.</p>
+  <div class="typeline" id="typeline"></div>
+  <div class="actions">
+    <a class="btn btn-primary" href="#graveyard">See the products &darr;</a>
+    <a class="btn btn-ghost" href="https://github.com/Shakargy" target="_blank" rel="noopener">GitHub &nearr;</a>
+  </div>
+  <div class="scroll-hint">&darr;</div>
+</header>
+
+<section id="stats">
+  <div class="stats reveal">
+    <div class="stat"><div class="num" data-count="6" data-suffix="+">0</div><div class="label">years building production systems</div></div>
+    <div class="stat"><div class="num" data-count="2">0</div><div class="label">products founded and shipped, 0 to 1, solo</div></div>
+    <div class="stat"><div class="num" data-count="56" data-suffix="x">0</div><div class="label">scan-pipeline speedup from one optimization pass</div></div>
+    <div class="stat"><div class="num" data-count="24516">0</div><div class="label">signals extracted from Cal.com in 4.2 seconds</div></div>
+  </div>
+</section>
+
+<section id="graveyard">
+  <div class="split flip">
+    <div class="visual reveal">
+      <div class="monitor" id="monitor">
+        <div class="win-bar">
+          <div class="b b1"></div><div class="b b2"></div><div class="b b3"></div>
+          <div class="title">api-graveyard.com - dependency monitor</div>
+          <div class="live">LIVE</div>
+        </div>
+        <div class="mon-body">
+          <div class="mrow ok"><span class="st"></span><span class="txt"><b>stripe.com</b> /v1/charges <span class="tag okt">HEALTHY</span><br>1,240 calls/day - schema stable</span></div>
+          <div class="mrow ok"><span class="st"></span><span class="txt"><b>sendgrid.com</b> /v3/mail/send <span class="tag okt">HEALTHY</span><br>latency p95 stable at 210ms</span></div>
+          <div class="mrow warn"><span class="st"></span><span class="txt"><b>twilio.com</b> changelog scraped + classified <span class="tag risk">RISK EVENT</span><br>"Auth header renamed in v2" matches 3 of your call sites</span></div>
+          <div class="mrow bad"><span class="st"></span><span class="txt"><b>legacy-auth</b> /v1/token <span class="tag zombie">ZOMBIE</span><br>0 calls in 47 days - key still active, vendor still billed</span></div>
+          <div class="mrow ok"><span class="st"></span><span class="txt"><b>webhook</b> fired to Slack + release-gate CI <span class="tag okt">ALERTED</span><br>breaking change caught before deploy</span></div>
+          <div class="mrow ok"><span class="st"></span><span class="txt"><b>dependency graph</b> - 34 endpoints across 9 vendors, mapped automatically by a 1-line SDK</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Flagship Product 01 - Live SaaS</div>
+      <h2>API Graveyard</h2>
+      <div class="tagline-quote">"Know what you call. Catch what breaks.<br><span>Bury the zombies.</span>"</div>
+      <p class="lede" style="margin-bottom:0">A production SaaS for <strong>API dependency intelligence</strong>. Drop-in SDKs capture every outgoing HTTP call, changelog NLP detects breaking changes before deploy, and zombie detection finds the endpoints nobody remembers but everybody pays for.</p>
+      <ul class="feature-points">
+        <li><span class="dot">&#10003;</span><span><strong>High-throughput ingestion pipeline</strong> - traffic capture, dependency graphs, and risk analysis on async workers (Celery + Redis).</span></li>
+        <li><span class="dot">&#10003;</span><span><strong>Three official SDKs</strong> - Python, Go, and Node.js collectors. One line of code, zero config per endpoint.</span></li>
+        <li><span class="dot">&#10003;</span><span><strong>NLP changelog classification</strong> - vendor changelogs scraped on schedule, matched against your real call sites.</span></li>
+        <li><span class="dot">&#10003;</span><span><strong>Hardened backend</strong> - FastAPI, PostgreSQL, SQLAlchemy, Alembic, JWT auth, RBAC, SSRF-protected fetchers, plan-based feature gating.</span></li>
+        <li><span class="dot">&#10003;</span><span><strong>Owned end to end</strong> - product, pricing, QA automation, and production recovery. One builder.</span></li>
+      </ul>
+      <div class="badges">
+        <a class="badge" href="https://api-graveyard.com" target="_blank" rel="noopener"><span class="ico">&#128640;</span> api-graveyard.com</a>
+        <a class="badge" href="https://api-graveyard.com/api-health" target="_blank" rel="noopener"><span class="ico">&#128200;</span> Live public dashboard</a>
+        <a class="badge" href="https://github.com/Shakargy/api-graveyard-python" target="_blank" rel="noopener"><span class="ico">&#128013;</span> SDK: Python / Go / Node</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="devtime">
+  <div class="split">
+    <div class="reveal">
+      <div class="eyebrow">Flagship Product 02 - Open Source</div>
+      <h2>DevTime</h2>
+      <div class="tagline-quote">"Git remembers code.<br><span>DevTime remembers understanding.</span>"</div>
+      <p class="lede" style="margin-bottom:0">A local-first <strong>Engineering Intelligence</strong> engine. It scans a repository, detects the concepts that matter, links every claim to evidence, admits what it does not know, and serves it all to AI coding agents over MCP.</p>
+      <ul class="feature-points">
+        <li><span class="dot">&#10003;</span><span><strong>Performance engineered</strong> - 5,736 files scanned in 4.2 seconds, fully local; a 56x pipeline speedup shipped in one release.</span></li>
+        <li><span class="dot">&#10003;</span><span><strong>Evidence-backed claims</strong> with confidence scores and explicit uncertainty - no claim without evidence, ever.</span></li>
+        <li><span class="dot">&#10003;</span><span><strong>Read-only MCP server</strong> - Context Packs for Claude, Cursor, and any MCP-capable agent. Listed on the Official MCP Registry.</span></li>
+        <li><span class="dot">&#10003;</span><span><strong>Proven on Cal.com</strong> - correctly identified stubbed webhook routes and refused to over-claim. The refusal was right.</span></li>
+        <li><span class="dot">&#10003;</span><span><strong>107 automated tests</strong>, fixture-gated releases, published on PyPI as devtime-ei.</span></li>
+      </ul>
+      <div class="badges">
+        <a class="badge" href="https://pypi.org/project/devtime-ei/" target="_blank" rel="noopener"><span class="ico">&#128230;</span> PyPI: devtime-ei</a>
+        <a class="badge" href="https://github.com/Shakargy/devtime" target="_blank" rel="noopener"><span class="ico">&#11088;</span> github.com/Shakargy/devtime</a>
+        <a class="badge" href="https://mcp.so/server/devtime" target="_blank" rel="noopener"><span class="ico">&#128268;</span> Official MCP Registry</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="term">
+        <div class="win-bar">
+          <div class="b b1"></div><div class="b b2"></div><div class="b b3"></div>
+          <div class="title">calcom - dtc scan</div>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="reveal">
+    <div class="eyebrow">Experience</div>
+    <h2>A decade of shipping.<br>End to end, every time.</h2>
+    <p class="lede">From running IT for a business at 20, to leading platform development at a major university, to founding two developer-intelligence products - the constant is <strong>full ownership</strong>: requirements, architecture, code, deployment, and recovery.</p>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <span class="tl-tag">2016 - 2019</span>
+      <h3>IT Manager &amp; Web Developer</h3>
+      <div class="where">Nitzanim Insurance Agency</div>
+      <p>Ran the agency's entire IT stack while building internal tools and web solutions that automated client service and office operations. First taste of <strong>owning systems people depend on daily</strong>.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-tag">2018 - 2023</span>
+      <h3>B.Sc. Software Engineering</h3>
+      <div class="where">Completed while working full time</div>
+      <p>Four years of engineering fundamentals - algorithms, systems, software architecture - <strong>in parallel with a full-time development role</strong>.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-tag">2019 - Present</span>
+      <h3>Team Leader / Full-Stack Developer</h3>
+      <div class="where">Ben-Gurion University</div>
+      <p>Leading development of internal platforms and dashboards for IT operations, reporting, and lab resource visibility across a large academic environment. React + TypeScript interfaces, API integrations, reusable component systems - <strong>owned end to end</strong>, from requirements and architecture to deployment and stakeholder feedback. Replaced manual workflows with tooling that measurably improved operational efficiency.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-tag">2025 - Present</span>
+      <h3>Founder - API Graveyard</h3>
+      <div class="where">api-graveyard.com - live production SaaS</div>
+      <p>Designed and built the entire platform solo: <strong>traffic ingestion, dependency graphs, changelog NLP, risk events, webhook alerts, RBAC, and billing gates</strong>. FastAPI + PostgreSQL + Celery + Redis backend, React + TypeScript frontend, three public SDKs in Python, Go, and Node.</p>
+    </div>
+    <div class="tl-item reveal">
+      <span class="tl-tag">2026 - Present</span>
+      <h3>Founder - DevTime</h3>
+      <div class="where">Open source - PyPI + Official MCP Registry</div>
+      <p>Took an Engineering Intelligence spec from manuscript to <strong>public open-source product in under a month</strong>: 12 releases, 107 tests, a 56x performance win, validation against Cal.com and four other major open-source repos, and a real MCP server feeding context to AI coding agents.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="reveal">
+    <div class="eyebrow">Toolbox</div>
+    <h2>Full stack. Deep systems.<br>One pair of hands.</h2>
+    <p class="lede">Spec, architecture, code, tests, CI, packaging, performance work, and launch - the whole loop, in whatever language the problem needs.</p>
+  </div>
+  <div class="skill-grid">
+    <div class="skill reveal">
+      <h3><span class="em">&#9889;</span> Systems &amp; Performance</h3>
+      <p>Profiling and algorithmic wins, not guesswork: a 27.3s scan cut to 0.48s, high-throughput ingestion on async workers, scheduled jobs, SSRF-hardened fetchers.</p>
+      <div class="chips"><span class="chip">profiling</span><span class="chip">async pipelines</span><span class="chip">Celery</span><span class="chip">Redis</span><span class="chip">caching</span></div>
+    </div>
+    <div class="skill reveal">
+      <h3><span class="em">&#128013;</span> Backend &amp; APIs</h3>
+      <p>Production APIs built for trust: typed schemas, migration-safe databases, JWT auth, RBAC, webhooks, plan-based feature gating.</p>
+      <div class="chips"><span class="chip">FastAPI</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span><span class="chip">REST</span></div>
+    </div>
+    <div class="skill reveal">
+      <h3><span class="em">&#129302;</span> AI Infrastructure</h3>
+      <p>MCP servers on the official SDK, context packs designed for agent consumption, NLP changelog classification, evidence and confidence models.</p>
+      <div class="chips"><span class="chip">MCP</span><span class="chip">FastMCP</span><span class="chip">NLP classification</span><span class="chip">agent context design</span></div>
+    </div>
+    <div class="skill reveal">
+      <h3><span class="em">&#127912;</span> Frontend</h3>
+      <p>Dashboards that turn complex technical data into operational clarity - for engineers and non-technical stakeholders alike.</p>
+      <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">MUI</span><span class="chip">Tailwind</span></div>
+    </div>
+    <div class="skill reveal">
+      <h3><span class="em">&#128736;&#65039;</span> DevOps &amp; Quality</h3>
+      <p>Fixture-gated releases, 107-test suites, OIDC-authenticated publish pipelines, browser automation, wheels that ship their runtime assets.</p>
+      <div class="chips"><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">pytest</span><span class="chip">Playwright</span><span class="chip">Linux</span></div>
+    </div>
+    <div class="skill reveal">
+      <h3><span class="em">&#127760;</span> Polyglot SDKs</h3>
+      <p>Official collector SDKs in three languages, each idiomatic to its ecosystem, each instrumenting HTTP traffic with a single line of integration code.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Go</span><span class="chip">TypeScript</span><span class="chip">PyPI packaging</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="builds">
+  <div class="reveal">
+    <div class="eyebrow">More Builds</div>
+    <h2>The rest of the bench.</h2>
+    <div class="mini-grid">
+      <a class="mini reveal" href="https://github.com/Shakargy/saasvoice" target="_blank" rel="noopener">
+        <h3>saasvoice <span class="arrow">&nearr;</span></h3>
+        <p>Turns product updates into founder-style posts that sound human. Next.js + Prisma, AI generation with an Anti-AI voice score.</p>
+      </a>
+      <a class="mini reveal" href="https://github.com/Shakargy/snapilio-case-study" target="_blank" rel="noopener">
+        <h3>snapilio <span class="arrow">&nearr;</span></h3>
+        <p>Branded, no-login event galleries for social photographers. Next.js, Neon, Google Cloud Storage, Cloud Run.</p>
+      </a>
+      <a class="mini reveal" href="https://github.com/Shakargy/api-graveyard-go" target="_blank" rel="noopener">
+        <h3>api-graveyard-go <span class="arrow">&nearr;</span></h3>
+        <p>Official Go collector: auto-tracks every outgoing HTTP dependency with one line of setup. Siblings in Python and Node.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="principles">
+  <div class="reveal">
+    <div class="eyebrow">Operating Laws</div>
+    <h2>How I build.</h2>
+    <p class="lede">These are not aspirations. They are enforced by tests that block releases.</p>
+  </div>
+  <div class="principles">
+    <div class="principle reveal">
+      <div class="big">01</div>
+      <h3>No claim <span>without evidence</span></h3>
+      <p>Every statement my software makes links to something it can point at. If the evidence is weak, the claim says so. This law has its own test suite.</p>
+    </div>
+    <div class="principle reveal">
+      <div class="big">02</div>
+      <h3>Performance is <span>a feature</span></h3>
+      <p>A 27.3-second scan is a bug even when it is correct. Profile, fix the algorithm, ship the number: 0.48s. Speed is respect for the user's time.</p>
+    </div>
+    <div class="principle reveal">
+      <div class="big">03</div>
+      <h3>Own it <span>end to end</span></h3>
+      <p>Requirements, architecture, code, tests, deployment, pricing, and the 2 AM production recovery. Full-lifecycle ownership is the default, not the exception.</p>
+    </div>
+    <div class="principle reveal">
+      <div class="big">04</div>
+      <h3>Ship proof, <span>not promises</span></h3>
+      <p>Every release maps to a demo you can run in two minutes. Live dashboards, public SDKs, reproducible benchmarks. Reality over roadmap.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="reveal">
+    <div class="eyebrow" style="text-align:center">Contact</div>
+    <h2>Hard systems problems<br><span class="grad">are the fun ones.</span></h2>
+    <p class="lede">Open to roles and collaborations in developer tooling, AI infrastructure, and platform engineering. Beer-Sheva, Israel - and everywhere a terminal reaches.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:aviad94@gmail.com">aviad94@gmail.com</a>
+      <a class="btn btn-ghost" href="https://github.com/Shakargy" target="_blank" rel="noopener">@Shakargy on GitHub</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/aviad-shakargy/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="edu-line"><b>B.Sc. Software Engineering</b> (2018-2023) &middot; Hebrew native &middot; English advanced</div>
+  </div>
+</section>
+
+<footer>
+  <div>&copy; 2026 Aviad Shakargy</div>
+  <div><a href="https://api-graveyard.com" target="_blank" rel="noopener">api-graveyard</a> &middot; <a href="https://github.com/Shakargy/devtime" target="_blank" rel="noopener">devtime</a> &middot; <a href="https://pypi.org/project/devtime-ei/" target="_blank" rel="noopener">pypi</a> &middot; built with evidence, not vibes</div>
+</footer>
+
+<script>
+/* ---------- starfield (sprite-based, 30fps, motion-aware) ---------- */
+(function () {
+  const c = document.getElementById('stars');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { c.remove(); return; }
+  const ctx = c.getContext('2d');
+  const sprite = document.createElement('canvas');
+  sprite.width = sprite.height = 8;
+  const sctx = sprite.getContext('2d');
+  const grad = sctx.createRadialGradient(4, 4, 0, 4, 4, 4);
+  grad.addColorStop(0, 'rgba(160,190,255,0.9)');
+  grad.addColorStop(1, 'rgba(160,190,255,0)');
+  sctx.fillStyle = grad; sctx.fillRect(0, 0, 8, 8);
+  let w, h, stars;
+  function resize() {
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    stars = Array.from({ length: Math.min(100, w / 14 | 0) }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      r: Math.random() * 2.6 + 1.2,
+      s: Math.random() * 0.5 + 0.1,
+      tw: Math.random() * Math.PI * 2
+    }));
+  }
+  resize(); addEventListener('resize', resize);
+  let skip = false;
+  (function draw(t) {
+    requestAnimationFrame(draw);
+    skip = !skip; if (skip) return;
+    ctx.clearRect(0, 0, w, h);
+    for (const st of stars) {
+      st.y -= st.s; if (st.y < -4) { st.y = h + 4; st.x = Math.random() * w; }
+      ctx.globalAlpha = 0.3 + 0.5 * (0.5 + 0.5 * Math.sin(t / 900 + st.tw));
+      ctx.drawImage(sprite, st.x | 0, st.y | 0, st.r * 2, st.r * 2);
+    }
+    ctx.globalAlpha = 1;
+  })(0);
+})();
+
+/* ---------- typewriter ---------- */
+(function () {
+  const lines = [
+    '$ pip install api-graveyard  # know what you call',
+    '$ pipx install devtime-ei    # repos that explain themselves',
+    '$ dtc scan  # 5,736 files -> 4.2s, fully local',
+    '> throughput, correctness, proof. in that order.'
+  ];
+  const el = document.getElementById('typeline');
+  let li = 0, ci = 0, deleting = false;
+  (function tick() {
+    const line = lines[li];
+    if (!deleting) {
+      el.textContent = line.slice(0, ++ci);
+      if (ci === line.length) { deleting = true; return setTimeout(tick, 2100); }
+      setTimeout(tick, 34 + Math.random() * 40);
+    } else {
+      el.textContent = line.slice(0, --ci);
+      if (ci === 0) { deleting = false; li = (li + 1) % lines.length; return setTimeout(tick, 350); }
+      setTimeout(tick, 13);
+    }
+  })();
+})();
+
+/* ---------- scroll reveal ---------- */
+(function () {
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();
+
+/* ---------- stat counters ---------- */
+(function () {
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      const el = e.target, target = +el.dataset.count, suffix = el.dataset.suffix || '';
+      const t0 = performance.now(), dur = 1600;
+      (function step(t) {
+        const p = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - p, 3);
+        el.innerHTML = Math.round(target * ease).toLocaleString() + '<span class="unit">' + suffix + '</span>';
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    }
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.stat .num').forEach(el => io.observe(el));
+})();
+
+/* ---------- monitor feed reveal ---------- */
+(function () {
+  const mon = document.getElementById('monitor');
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting)) { mon.classList.add('play'); io.disconnect(); }
+  }, { threshold: 0.3 });
+  io.observe(mon);
+})();
+
+/* ---------- terminal replay ---------- */
+(function () {
+  const script = [
+    ['p', '$ '], ['c', 'dtc scan\n'],
+    ['d', 'scanning cal.com ... 5,736 files\n'],
+    ['d', '24,516 signals extracted in '], ['g', '4.2s'], ['d', ' (local, no network)\n\n'],
+    ['p', '$ '], ['c', 'dtc concepts\n'],
+    ['g', '  Authentication      '], ['c', 'HIGH   0.82'], ['d', '  routes + middleware + tests\n'],
+    ['y', '  Background Jobs     '], ['c', 'MED    0.61'], ['d', '  InternalTasker, cron routes\n'],
+    ['y', '  Admin Permissions   '], ['c', 'MED    0.58'], ['d', '  /api/trpc/admin routes\n'],
+    ['m', '  Billing Webhooks    '], ['c', 'LOW    0.45'], ['d', '  hedged: routes are 404 stubs\n\n'],
+    ['p', '$ '], ['c', 'dtc explain billing-webhooks\n'],
+    ['d', '  Both Stripe webhook routes return 404 in the\n  community edition. '],
+    ['g', 'DevTime refused to confirm\n  billing'], ['d', ' - and it was right.\n\n'],
+    ['p', '$ '], ['c', 'dtc mcp start'], ['d', '   # serving context to AI agents...'],
+  ];
+  const body = document.getElementById('termBody');
+  let started = false;
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting) && !started) { started = true; io.disconnect(); run(); }
+  }, { threshold: 0.3 });
+  io.observe(body);
+  function run() {
+    let si = 0, ci = 0, cur = null;
+    (function tick() {
+      if (si >= script.length) return;
+      if (!cur) {
+        cur = document.createElement('span');
+        cur.className = script[si][0];
+        body.appendChild(cur); ci = 0;
+      }
+      const text = script[si][1];
+      cur.textContent = text.slice(0, ++ci);
+      if (ci >= text.length) { cur = null; si++; return setTimeout(tick, text.endsWith('\n\n') ? 380 : 60); }
+      setTimeout(tick, 11 + Math.random() * 18);
+    })();
+  }
+})();
+</script>
+</body>
+</html>
